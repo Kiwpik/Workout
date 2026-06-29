@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>План тренувань — турнік та бруси</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f3; color: #1a1a1a; padding: 1.5rem 1rem; min-height: 100vh; }
+  h1 { font-size: 20px; font-weight: 600; margin-bottom: 0.25rem; }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .tab { padding: 7px 14px; border-radius: 8px; border: 1px solid #ddd; background: #fff; color: #555; font-size: 13px; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+  .tab:hover { background: #f0f0f0; }
+  .tab.active { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; font-weight: 600; }
+  .tab.rest.active { background: #EAF3DE; color: #27500A; border-color: #97C459; }
+  .day-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 1.25rem; }
+  .day-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .day-badge { font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 8px; background: #EEEDFE; color: #3C3489; }
+  .day-badge.rest { background: #EAF3DE; color: #27500A; }
+  .day-title { font-size: 16px; font-weight: 600; }
+  .day-focus { font-size: 13px; color: #666; margin-top: 2px; }
+  .warmup-box { background: #f7f7f5; border-radius: 8px; padding: 10px 14px; margin-bottom: 1rem; font-size: 13px; color: #555; }
+  .warmup-box strong { color: #1a1a1a; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #999; margin: 0 0 6px; }
+  .exercises { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1rem; }
+  .ex-row { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: #f7f7f5; border-radius: 8px; }
+  .ex-num { font-size: 12px; font-weight: 600; color: #999; min-width: 20px; padding-top: 2px; }
+  .ex-name { font-size: 14px; font-weight: 500; }
+  .ex-sets { font-size: 13px; color: #666; margin-top: 2px; }
+  .ex-tip { font-size: 12px; color: #534AB7; margin-top: 3px; font-style: italic; }
+  .tip-box { background: #EEEDFE; border-left: 3px solid #7F77DD; border-radius: 0 8px 8px 0; padding: 10px 14px; }
+  .tip-label { font-size: 12px; font-weight: 600; color: #534AB7; margin-bottom: 4px; }
+  .tip-text { font-size: 13px; color: #3C3489; }
+  .rest-card { text-align: center; padding: 2.5rem 1.25rem; }
+  .rest-icon { font-size: 36px; margin-bottom: 0.75rem; }
+  .rest-title { font-size: 18px; font-weight: 600; margin-bottom: 0.5rem; }
+  .rest-text { font-size: 14px; color: #555; line-height: 1.7; }
+  @media (max-width: 480px) { body { padding: 1rem 0.75rem; } }
+</style>
+</head>
+<body>
+<h1>Тренування — турнік та бруси</h1>
+<p class="subtitle">63 кг · 173 см · акцент на плечі та верх грудних</p>
+<div class="tabs" id="tabs"></div>
+<div id="content"></div>
+<script>
+const days = [
+  {
+    label: "Пн", name: "Груди + трицепс", focus: "Об'єм та висота грудних, масив трицепса", type: "train",
+    warmup: "5 хв — кола руками, відведення, кут 90° на брусях без навантаження",
+    exercises: [
+      { name: "Віджимання на брусах (нахил вперед)", sets: "4 × 10–12", tip: "Нахил вперед акцентує верх грудних — саме те що тобі треба" },
+      { name: "Вузькі віджимання з підлоги", sets: "3 × 12–15", tip: "Лікті вздовж тіла — чистий трицепс" },
+      { name: "Пайк-пушап (під кутом 45°)", sets: "3 × 10–12", tip: "Тіло — кут, руки під плечима, навантажує верх грудних" },
+      { name: "Віджимання на брусах (жим)", sets: "3 × 12", tip: "Тут тримай тіло рівно — трицепс + низ грудних" },
+      { name: "Алмазні віджимання", sets: "3 × 10", tip: "Повне розгинання у верхній точці" },
+    ],
+    note: "Відпочинок між підходами 60–90 сек. Загальний час ~50 хв."
+  },
+  {
+    label: "Вт", name: "Спина + біцепс", focus: "Ширина та товщина спини, підтягування", type: "train",
+    warmup: "5 хв — вис на турніку, кола плечима, кіт-корова",
+    exercises: [
+      { name: "Широкі підтягування (зворотний хват)", sets: "4 × 6–8", tip: "Веди лікті вниз-назад, зводь лопатки — саме для ширини" },
+      { name: "Підтягування нейтральним хватом", sets: "3 × 8–10", tip: "Середня ширина — менше навантаження на плечі" },
+      { name: "Австралійські підтягування", sets: "3 × 12–15", tip: "Тіло пряме як дошка, жим лопатками" },
+      { name: "Підтягування (звичайний прямий хват)", sets: "3 × 6–8", tip: "Твій максимум 12 — тут 3 підходи по 8, не до відмови" },
+      { name: "Планка з підтягуванням лопаток", sets: "3 × 15 с утримання", tip: "Без згинання ліктів, тільки лопатки" },
+    ],
+    note: "Між широкими підтягами відпочивай 2 хв — вони найважливіші."
+  },
+  {
+    label: "Ср", name: "Плечі", focus: "Ширина плеч — дельти, особливо середня і задня", type: "train",
+    warmup: "5 хв — обертання руками, розтяжка шиї, вис з підніманням ніг",
+    exercises: [
+      { name: "Пайк-пушап (вертикальний)", sets: "4 × 12–15", tip: "Таз максимально вгору — більше схоже на прес над головою" },
+      { name: "Відведення рук у бік (бічні кола)", sets: "3 × 12", tip: "Можна з пляшками з водою — середня дельта" },
+      { name: "Австралійські підтяги зворотним хватом", sets: "3 × 12", tip: "Тут акцент на задню дельту — зводь лопатки в кінці" },
+      { name: "Відтискання вгору в упорі на брусах", sets: "3 × 10", tip: "Тіло нахилено вперед, повторення повільні" },
+      { name: "Face pull імітація (рушник + стовп)", sets: "3 × 15", tip: "Задня дельта — повертає поставу й дає ширину ззаду" },
+    ],
+    note: "Плечі легко травмуються — не кидай вагу, контрольовані рухи."
+  },
+  {
+    label: "Чт", name: "Прес + кор", focus: "Рельєф пресу, стабільність, косі м'язи", type: "train",
+    warmup: "3 хв — вис на турніку, дихальні вправи",
+    exercises: [
+      { name: "Підйом ніг у висі", sets: "4 × 12–15", tip: "Найкраще для низу пресу — тримай поперек притиснутим" },
+      { name: "Скручування на підлозі (повільно)", sets: "3 × 20", tip: "Видих у верхній точці, фіксація 1 сек" },
+      { name: "Косі скручування (лікоть до коліна)", sets: "3 × 15 на бік", tip: "Косі м'язи формують звужений вигляд талії" },
+      { name: "Планка на ліктях", sets: "3 × 45–60 сек", tip: "Не підіймай таз і не опускай — пряма лінія" },
+      { name: "Dragon flag (полегшена версія)", sets: "3 × 6–8", tip: "Якщо важко — підіймай ноги зігнутими колінами" },
+    ],
+    note: "Прес відновлюється швидко — цей день легший, але важливий для рельєфу."
+  },
+  {
+    label: "Пт", name: "Груди + плечі (акцент верх)", focus: "Верхня лінія грудних, передня дельта", type: "train",
+    warmup: "5 хв — кола руками, нахили корпусу, вис",
+    exercises: [
+      { name: "Пайк-пушап × звичайні (суперсет)", sets: "3 × 10+10", tip: "Спочатку пайк, потім одразу звичайний — без зупинки" },
+      { name: "Широкі віджимання з підлоги", sets: "4 × 12–15", tip: "Руки ширші плечей — верх і зовнішня частина грудних" },
+      { name: "Паралельні віджимання (руки на брусах)", sets: "3 × 10", tip: "Чим нижче опускаєшся — тим більше розтяг" },
+      { name: "Пайк-пушап (вертикальний)", sets: "3 × 12", tip: "Таз максимально вгору — передня дельта і верх грудних" },
+      { name: "Дипи з утриманням у нижній точці", sets: "3 × 8", tip: "2 сек внизу — дає форму нижнього краю грудних" },
+    ],
+    note: "П'ятниця — другий великий день для грудних, після вихідних буде час відновитись."
+  },
+  {
+    label: "Сб", name: "Відпочинок", type: "rest"
+  },
+  {
+    label: "Нд", name: "Відпочинок", type: "rest"
+  }
+];
+
+const tabsEl = document.getElementById("tabs");
+const contentEl = document.getElementById("content");
+
+function render(i) {
+  const d = days[i];
+  if (d.type === "rest") {
+    contentEl.innerHTML = `
+      <div class="day-card rest-card">
+        <div class="rest-icon">🌙</div>
+        <div class="rest-title">${d.name}</div>
+        <div class="rest-text">Сьогодні м'язи ростуть, а не на тренуванні.<br>Можна: 20–30 хв прогулянки, легка розтяжка, плавання.<br><br>Поспи 7–9 годин. Їж достатньо білка (1.6–2 г/кг ≈ 100–126 г на день).</div>
+      </div>`;
+    return;
+  }
+  const exHTML = d.exercises.map((e, j) => `
+    <div class="ex-row">
+      <div class="ex-num">${j + 1}</div>
+      <div>
+        <div class="ex-name">${e.name}</div>
+        <div class="ex-sets">${e.sets}</div>
+        ${e.tip ? `<div class="ex-tip">${e.tip}</div>` : ""}
+      </div>
+    </div>`).join("");
+  contentEl.innerHTML = `
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-badge">${d.label}</span>
+        <div>
+          <div class="day-title">${d.name}</div>
+          <div class="day-focus">${d.focus}</div>
+        </div>
+      </div>
+      <div class="warmup-box"><strong>Розминка:</strong> ${d.warmup}</div>
+      <div class="section-label">Вправи</div>
+      <div class="exercises">${exHTML}</div>
+      ${d.note ? `<div class="tip-box"><div class="tip-label">Нотатка</div><div class="tip-text">${d.note}</div></div>` : ""}
+    </div>`;
+}
+
+days.forEach((d, i) => {
+  const btn = document.createElement("button");
+  btn.className = "tab" + (d.type === "rest" ? " rest" : "");
+  btn.textContent = d.label;
+  if (i === 0) { btn.classList.add("active"); render(0); }
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    render(i);
+  };
+  tabsEl.appendChild(btn);
+});
+</script>
+</body>
+</html>
